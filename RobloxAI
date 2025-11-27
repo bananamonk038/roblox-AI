@@ -1,0 +1,17 @@
+import express from "express";
+import cors from "cors";
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+app.post("/ask", async (req, res) => {
+    const userMessage = req.body.message || "Hello";
+
+    // Put your AI model call here
+    const reply = "This is where the AI responds to: " + userMessage;
+
+    res.json({ reply });
+});
+
+app.listen(3000, () => console.log("AI server online"));
